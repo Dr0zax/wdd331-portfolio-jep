@@ -43,7 +43,7 @@
     --color-muted: var(--color-text-muted);
 
     /* Tint the native checkboxes, radios, and range sliders */
-    accent-color: var(--color-accent);
+    --accent-color: var(--color-accent);
 
     /* ---- Header chrome ---- */
     --header-bg: light-dark(var(--seed-primary), var(--seed-primary-dark));

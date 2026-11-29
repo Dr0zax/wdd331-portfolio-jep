@@ -1,0 +1,303 @@
+:root {
+    --color-tag: #278388;
+    --color-tag-text: #d4fbfd;
+}
+
+.site-header {
+    padding: var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.site-header nav a {
+    color: var(--resume-muted);
+}
+
+.site-header nav a:hover,
+.site-header nav .nav-current {
+    color: var(--resume-teal);
+}
+
+.site-name {
+    font-size: var(--font-size-2xl);
+    text-transform: uppercase;
+}
+
+.dashboard-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.status-badge {
+    background-color: var(--color-tag);
+    color: var(--color-text);
+    border-radius: var(--radius-sm);
+    padding: 5px;
+    animation-name: status-pulse;
+    animation-duration: 2.2s;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+@keyframes status-pulse {
+    from {
+        opacity: 0.72;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+.status-label {
+    color: var(--color-text);
+    padding: 5px;
+}
+
+.actions {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.btn {
+    cursor: pointer;
+    font: inherit;
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+.btn-primary {
+    color: var(--header-text);
+    background-color: var(--header-bg);
+    border: 1px solid var(--header-bg);
+    transition:
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    box-shadow: var(--shadow-button);
+    transform: translateY(-0.15rem) scale(1.03);
+}
+
+.btn-secondary {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition:
+        background-color 200ms ease-out,
+        border-color 200ms ease-out,
+        color 200ms ease-out,
+        transform 200ms ease-out;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    color: var(--header-text);
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    transform: translateY(-0.1rem);
+}
+
+.btn-ghost {
+    color: var(--color-link);
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition:
+        background-color 160ms ease-in,
+        border-color 160ms ease-in,
+        color 160ms ease-in;
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+    color: var(--color-link-hover);
+    background-color: color-mix(in srgb, var(--color-link) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-link) 30%, transparent);
+}
+
+.site-header nav a {
+    display: inline-block;
+    color: var(--header-text);
+    transition:
+        color 180ms ease-out,
+        transform 180ms ease-out;
+}
+
+.site-header nav a:hover,
+.site-header nav a:focus-visible {
+    color: var(--color-link-hover);
+    transform: translateY(-0.1rem);
+}
+
+.site-header nav .nav-cta {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid color-mix(in srgb, var(--header-text) 60%, transparent);
+    border-radius: var(--radius-sm);
+    transition:
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.site-header nav .nav-cta:hover,
+.site-header nav .nav-cta:focus-visible {
+    color: var(--header-bg);
+    background-color: var(--header-text);
+    border-color: var(--header-text);
+    transform: translateY(-0.15rem);
+}
+
+.card-grid {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    background-color: var(--color-surface);
+    border: 1px solid transparent;
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    transition:
+        border-color 220ms ease-out,
+        box-shadow 220ms ease-out,
+        transform 220ms ease-out;
+    animation-name: card-entrance;
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-iteration-count: 1;
+    animation-fill-mode: both;
+}
+
+.card:nth-child(1) {
+    animation-delay: 80ms;
+}
+
+.card:nth-child(2) {
+    animation-delay: 160ms;
+}
+
+.card:nth-child(3) {
+    animation-delay: 240ms;
+}
+
+.card:nth-child(4) {
+    animation-delay: 320ms;
+}
+
+.card:nth-child(5) {
+    animation-delay: 400ms;
+}
+
+.card:nth-child(6) {
+    animation-delay: 480ms;
+}
+
+@keyframes card-entrance {
+    from {
+        opacity: 0;
+        transform: translateY(0.75rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card:hover {
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-card-subtle);
+    transform: translateY(-0.25rem);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-tag {
+    background-color: var(--color-tag);
+    color: var(--color-tag-text);
+    border-radius: var(--radius-sm);
+    padding: 5px;
+    height: 2rem;
+}
+
+.card-link {
+    display: inline-flex;
+    width: fit-content;
+    color: var(--color-link);
+    transition:
+        color 180ms ease-out,
+        transform 180ms ease-out;
+}
+
+.card-link:hover,
+.card-link:focus-visible {
+    color: var(--color-link-hover);
+    transform: translateX(0.2rem);
+}
+
+@keyframes status-reduced-entrance {
+    from {
+        opacity: 0.7;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-badge {
+        animation-name: status-reduced-entrance;
+        animation-duration: 900ms;
+        animation-timing-function: ease-out;
+        animation-iteration-count: 1;
+        animation-direction: normal;
+    }
+
+    .card {
+        animation-name: none;
+        animation-duration: 0s;
+        animation-delay: 0s;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-ghost,
+    .site-header nav a,
+    .site-header nav .nav-cta,
+    .card,
+    .card-link {
+        transition-property: none;
+        transition-duration: 0s;
+    }
+}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Interactive demonstration of CSS animation sequences and timing controls."
+        />
+        <title>Animation Sequence Demo</title>
+        <script type="module" src="../../js/theme-preferences.js"></script>
+        <link rel="stylesheet" href="../../css/main.css" />
+        <script type="module" src="script.js"></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <details class="theme-menu">
+                <summary class="theme-control">
+                    <span class="visually-hidden">Color scheme</span>
+                </summary>
+                <div
+                    class="theme-extra"
+                    role="group"
+                    aria-label="Choose color scheme"
+                >
+                    <label
+                        class="theme-control theme-pick"
+                        data-theme-pick="light"
+                    >
+                        <input
+                            name="theme-preference"
+                            type="radio"
+                            value="light"
+                        />
+                        <span aria-hidden="true">☀️</span
+                        ><span class="visually-hidden">Light</span>
+                    </label>
+                    <label
+                        class="theme-control theme-pick"
+                        data-theme-pick="system"
+                    >
+                        <input
+                            name="theme-preference"
+                            type="radio"
+                            value="system"
+                            checked
+                        />
+                        <span aria-hidden="true">⚙️</span
+                        ><span class="visually-hidden">System default</span>
+                    </label>
+                    <label
+                        class="theme-control theme-pick"
+                        data-theme-pick="dark"
+                    >
+                        <input
+                            name="theme-preference"
+                            type="radio"
+                            value="dark"
+                        />
+                        <span aria-hidden="true">🌒</span
+                        ><span class="visually-hidden">Dark</span>
+                    </label>
+                </div>
+            </details>
+            <div class="header-inner">
+                <a href="../../index.html">← Home</a>
+                <h1>Animation Choreography and Custom Easing</h1>
+            </div>
+        </header>
+
+        <main class="page-shell">
+            <section class="intro panel">
+                <div>
+                    <h2>Animation is a sequence of states</h2>
+                    <p>
+                        The <code>@keyframes</code> rule sets the steps. The
+                        <code>animation</code> declaration tells the browser how
+                        to move through those steps.
+                    </p>
+                </div>
+                <aside class="tip">
+                    <strong>Important Distinction</strong>
+                    <span
+                        ><code>@keyframes</code> describes what changes. The
+                        animation properties describe how it runs.</span
+                    >
+                </aside>
+            </section>
+
+            <section
+                class="demo-card sequence-card"
+                aria-labelledby="sequence-title"
+            >
+                <div class="card-heading">
+                    <div>
+                        <h2 id="sequence-title">
+                            Watch the span move through its sequence
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="anim-container">
+                    <span class="anim-object" id="anim-object">
+
+                    </span>
+                </div>
+
+                <div class="controls" aria-label="Animation controls">
+                    <button class="primary-button" id="play" type="button">
+                        Play sequence
+                    </button>
+                    <button class="secondary-button" id="reset" type="button">
+                        Reset
+                    </button>
+                    <label class="range-label" for="duration"
+                        >Duration
+                        <output id="duration-output">4s</output></label
+                    >
+                    <input
+                        id="duration"
+                        type="range"
+                        min="2"
+                        max="8"
+                        value="4"
+                        step="1"
+                    />
+                </div>
+
+                <pre><code>@keyframes moveSpan {
+    0% {
+        rotate: 0;
+    }
+    25% {
+        scale: 1.1;
+        rotate: 45deg;
+        translate: -5rem 0;
+    }
+    50% {
+        scale: 0.5;
+    }
+    75% {
+        rotate: 360deg;
+        translate: 5rem 0;
+    }
+    100% {
+        translate: 0 0;
+    }
+}
+
+.package {
+  animation: moveSpan var(--duration, 4s) ease-in-out;
+}</code></pre>
+            </section>
+
+            <section
+                class="concept-grid"
+                aria-label="Animation sequence concepts"
+            >
+                <article class="demo-card concept-card">
+                    <h2>Keyframes</h2>
+                    <p>
+                        Keyframe selectors mark the points in the sequence. Use
+                        percentages when you want control over the middle of the
+                        motion.
+                    </p>
+                    <code>0% -> 35% -> 70% -> 100%</code>
+                </article>
+                <article class="demo-card concept-card">
+                    <h2>Timing function</h2>
+                    <p>
+                        <code>ease-in-out</code> changes the speed between
+                        keyframes.
+                    </p>
+                    <code>animation-timing-function</code>
+                </article>
+                <article class="demo-card concept-card">
+                    <h2>Reduced motion</h2>
+                    <p>
+                        A good animation also has an accessible fallback. Users
+                        who prefer less motion see the result without the travel
+                        effect.
+                    </p>
+                    <code>prefers-reduced-motion</code>
+                </article>
+            </section>
+        </main>
+    </body>
+</html>
