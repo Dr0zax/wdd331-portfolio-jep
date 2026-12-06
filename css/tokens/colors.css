@@ -59,6 +59,18 @@
     --shadow-color: light-dark(rgb(0 0 0 / 0.09), rgb(0 0 0 / 0.28));
     --shadow-sm: 0 1px 2px 0 var(--shadow-color);
     --shadow-md: 0 1px 3px 0 var(--shadow-color);
+
+    /* Reimagined Home */
+
+    --reimagined-home-bg-color: #ffffff;
+    --reimagined-home-primary-color: #006eb6;
+    --reimagined-home-secondary-color: #a2daff;
+    
+    --reimagined-home-text-color: #141414;
+    --reimagined-home-link-text-color: #006eb6;
+    --reimagined-home-link-hover-color: #1764aa;
+
+    --reimagined-home-border-color: #006eb6;
 }
 
 html:has(input[name='theme-preference'][value='dark']:checked) {
