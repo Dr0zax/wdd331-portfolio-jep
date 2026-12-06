@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="An interactive demonstration of styling inline SVG elements with CSS."
+        />
+        <title>Styling SVG with CSS</title>
+        <script type="module" src="../../js/theme-preferences.js"></script>
+        <link rel="stylesheet" href="../../css/main.css" />
+        <link rel="stylesheet" href="styles.css" />
+        <script type="module" src="script.js"></script>
+    </head>
+    <body>
+        <header class="site-header">
+            <details class="theme-menu">
+                <summary class="theme-control">
+                    <span class="visually-hidden">Color scheme</span>
+                </summary>
+                <div class="theme-extra" role="group" aria-label="Choose color scheme">
+                    <label class="theme-control theme-pick" data-theme-pick="light">
+                        <input name="theme-preference" type="radio" value="light" />
+                        <span aria-hidden="true">☀️</span><span class="visually-hidden">Light</span>
+                    </label>
+                    <label class="theme-control theme-pick" data-theme-pick="system">
+                        <input name="theme-preference" type="radio" value="system" checked />
+                        <span aria-hidden="true">⚙️</span><span class="visually-hidden">System default</span>
+                    </label>
+                    <label class="theme-control theme-pick" data-theme-pick="dark">
+                        <input name="theme-preference" type="radio" value="dark" />
+                        <span aria-hidden="true">🌒</span><span class="visually-hidden">Dark</span>
+                    </label>
+                </div>
+            </details>
+            <div class="header-inner">
+                <a href="../../index.html">← Home</a>
+                <h1>Styling SVG with CSS</h1>
+            </div>
+        </header>
+
+        <main class="page-shell svg-page">
+            <section class="intro panel">
+                <div>
+                    <h2>SVG shapes are styleable elements</h2>
+                    <p>
+                        SVG markup describes the drawing. CSS can select its shapes and
+                        control paint, linework, size, and interaction when the SVG is inline.
+                    </p>
+                </div>
+                <aside class="tip">
+                    <strong>The key rule</strong>
+                    <span>Inline SVG joins the page DOM. An SVG loaded with <code>&lt;img&gt;</code> is a separate image document.</span>
+                </aside>
+            </section>
+
+            <section class="demo-card svg-demo" aria-labelledby="demo-title">
+                <div class="card-heading">
+                    <div>
+                        <h2 id="demo-title">Change the CSS, change the scene</h2>
+                        <p>Choose a palette, then point to a mountain or the sun.</p>
+                    </div>
+                </div>
+
+                <div class="scene-wrap" id="scene-wrap" data-palette="coast">
+                    <svg class="landscape" viewBox="0 0 720 400" role="img" aria-labelledby="landscape-title landscape-desc">
+                        <title id="landscape-title">A layered mountain landscape at sunrise</title>
+                        <desc id="landscape-desc">A sun rises over three mountains and a winding river. The shapes change color when a palette is selected and respond to hover.</desc>
+                        <circle class="sun" cx="545" cy="105" r="49" />
+                        <path class="mountain mountain-back" d="M0 278 156 92l112 131 89-107 174 189v95H0Z" />
+                        <path class="snowcap" d="m156 92 38 46-33-12-22 26-19-7Z" />
+                        <path class="mountain mountain-mid" d="m170 400 171-244 108 155 93-116 178 205Z" />
+                        <path class="snowcap snowcap-mid" d="m341 156 43 61-34-15-19 29-25-11Z" />
+                        <path class="mountain mountain-front" d="m0 326 128-91 109 78 97-46 143 133H0Z" />
+                    </svg>
+                </div>
+
+                <div class="palette-controls" role="group" aria-label="Choose landscape color palette">
+                    <button class="palette-button" type="button" data-set-palette="coast" aria-pressed="true"><span class="swatch swatch-coast" aria-hidden="true"></span> Coast</button>
+                    <button class="palette-button" type="button" data-set-palette="alpine" aria-pressed="false"><span class="swatch swatch-alpine" aria-hidden="true"></span> Alpine</button>
+                    <button class="palette-button" type="button" data-set-palette="dusk" aria-pressed="false"><span class="swatch swatch-dusk" aria-hidden="true"></span> Dusk</button>
+                </div>
+
+                <div class="code-grid">
+                    <div>
+                        <h3>SVG: name the parts</h3>
+                        <pre><code>&lt;svg viewBox="0 0 720 400"&gt;
+  &lt;circle class="sun" ... /&gt;
+  &lt;path class="mountain mountain-back" ... /&gt;
+  &lt;path class="river" ... /&gt;
+&lt;/svg&gt;</code></pre>
+                    </div>
+                    <div>
+                        <h3>CSS: select and style</h3>
+                        <pre><code>.mountain-back {
+  fill: var(--mountain-back);
+  stroke: var(--ridge-line);
+  stroke-width: 3;
+}
+
+.mountain:hover {
+  filter: brightness(1.15);
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section class="concept-grid" aria-label="SVG styling concepts">
+                <article class="demo-card concept-card">
+                    <h2>Paint</h2>
+                    <p><code>fill</code> colors a shape's interior. <code>stroke</code> draws its outline, and <code>stroke-width</code> controls line thickness.</p>
+                </article>
+                <article class="demo-card concept-card">
+                    <h2>Target</h2>
+                    <p>Classes and IDs work in selectors just as they do for HTML. Group related shapes in SVG with <code>&lt;g&gt;</code>.</p>
+                </article>
+                <article class="demo-card concept-card">
+                    <h2>Choose how to embed</h2>
+                    <p>Use inline SVG when page CSS needs to reach individual shapes. With <code>&lt;img src="art.svg"&gt;</code>, use the SVG file's own styles or treat it as a whole image.</p>
+                </article>
+            </section>
+        </main>
+    </body>
+</html>

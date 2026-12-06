@@ -1,0 +1,182 @@
+:root {
+    --mountain-back: #91b7bb;
+    --mountain-mid: #4f858c;
+    --mountain-front: #244f59;
+    --ridge-line: #193d46;
+    --sun-color: #ffcf70;
+    --scene-sky: linear-gradient(155deg, #e2f1ed 0%, #f7e7c9 100%);
+}
+
+.svg-page {
+    display: grid;
+    gap: var(--space-lg);
+}
+
+.svg-page > .intro,
+.svg-page > .svg-demo,
+.svg-page > .concept-grid {
+    width: 100%;
+}
+
+.svg-demo {
+    display: grid;
+    gap: var(--space-md);
+}
+
+.section-label {
+    margin: 0 0 var(--space-xs);
+    color: var(--color-link);
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.card-heading h2 {
+    margin: 0;
+}
+
+.card-heading p:not(.section-label) {
+    margin: var(--space-sm) 0 0;
+}
+
+.scene-wrap {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--scene-sky);
+    transition: background var(--transition-base);
+}
+
+.landscape {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.landscape .sun {
+    fill: var(--sun-color);
+    filter: drop-shadow(0 0 1.2rem color-mix(in srgb, var(--sun-color) 50%, transparent));
+    transition: fill var(--transition-base), transform var(--transition-base);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.landscape .sun:hover {
+    transform: scale(1.12);
+}
+
+.landscape .mountain {
+    stroke: var(--ridge-line);
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: fill var(--transition-base), filter var(--transition-base);
+}
+
+.landscape .mountain:hover {
+    filter: brightness(1.18);
+}
+
+.mountain-back { fill: var(--mountain-back); }
+.mountain-mid { fill: var(--mountain-mid); }
+.mountain-front { fill: var(--mountain-front); }
+
+.snowcap {
+    fill: #fffdf4;
+    stroke: color-mix(in srgb, var(--ridge-line) 35%, transparent);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.scene-wrap[data-palette="alpine"] {
+    --mountain-back: #b5c8cc;
+    --mountain-mid: #748b99;
+    --mountain-front: #344b60;
+    --ridge-line: #263b4c;
+    --sun-color: #fff1b5;
+    --scene-sky: linear-gradient(155deg, #dae8f0 0%, #f4f1e7 100%);
+}
+
+.scene-wrap[data-palette="dusk"] {
+    --mountain-back: #bd91ae;
+    --mountain-mid: #795a83;
+    --mountain-front: #3d3c66;
+    --ridge-line: #343257;
+    --sun-color: #ff9d76;
+    --scene-sky: linear-gradient(155deg, #574c78 0%, #d18d92 100%);
+}
+
+.palette-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.palette-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 2.7rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 99px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    font: inherit;
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.palette-button[aria-pressed="true"] {
+    border-color: var(--color-link);
+    box-shadow: inset 0 0 0 1px var(--color-link);
+}
+
+.palette-button:hover {
+    border-color: var(--color-link-hover);
+}
+
+.palette-button:focus-visible {
+    outline: 0.2rem solid var(--color-accent-hover);
+    outline-offset: 0.2rem;
+}
+
+.swatch {
+    width: 1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
+.swatch-coast { background: linear-gradient(135deg, #91b7bb 0 50%, #244f59 50%); }
+.swatch-alpine { background: linear-gradient(135deg, #b5c8cc 0 50%, #344b60 50%); }
+.swatch-dusk { background: linear-gradient(135deg, #bd91ae 0 50%, #3d3c66 50%); }
+
+.code-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.code-grid h3 {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.code-grid pre {
+    min-height: 9.5rem;
+    margin-top: var(--space-xs);
+}
+
+.demo-note {
+    margin: 0;
+    font-size: var(--font-size-sm);
+}
+
+.concept-grid {
+    margin-top: 0;
+}
+
+@media (max-width: 760px) {
+    .code-grid { grid-template-columns: 1fr; }
+    .code-grid pre { min-height: 0; }
+}
